@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Mall Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <header class="admin-header">
+        <h1>Fashion Mall Admin Panel</h1>
+
+        <button id="logoutBtn" type="button">
+            Logout
+        </button>
+    </header>
+
+    <h2>Customer Orders</h2>
+
+    <div class="dashboard">
+        <div class="stat-card">
+            <h3>Total Orders</h3>
+            <p id="total-orders">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Sales</h3>
+            <p id="total-sales">Rs. 0</p>
+        </div>
+    </div>
+
+    <div id="orders-container">
+        Loading Orders...
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

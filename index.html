@@ -1,0 +1,185 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fashion Mall | Premium Fashion Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>FASHION MALL</h1>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#men">Men</a>
+            <a href="#women">Women</a>
+            <a href="#kids">Kids</a>
+            <a href="#products">Shop</a>
+        </nav>
+
+        <button id="cartBtn">Cart (0)</button>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label">NEW SEASON COLLECTION</p>
+
+            <h2>
+                Style That Speaks
+                <br>
+                For You.
+            </h2>
+
+            <p>
+                Discover premium fashion for every moment
+                and every style.
+            </p>
+
+            <a href="#products" class="shop-btn">
+                SHOP NOW
+            </a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+
+        <h2>Explore Our Collections</h2>
+
+        <p class="section-subtitle">
+            Find your perfect style
+        </p>
+
+        <div class="category-list">
+
+            <a href="#products"
+               id="men"
+               class="category-card men-card"
+               data-category="Men">
+
+                <span>01</span>
+                <h3>MEN'S COLLECTION</h3>
+                <p>Explore Men's Fashion →</p>
+            </a>
+
+            <a href="#products"
+               id="women"
+               class="category-card women-card"
+               data-category="Women">
+
+                <span>02</span>
+                <h3>WOMEN'S COLLECTION</h3>
+                <p>Explore Women's Fashion →</p>
+            </a>
+
+            <a href="#products"
+               id="kids"
+               class="category-card kids-card"
+               data-category="Kids">
+
+                <span>03</span>
+                <h3>KIDS COLLECTION</h3>
+                <p>Explore Kids' Fashion →</p>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+
+        <h2>Our Latest Collection</h2>
+
+        <p class="section-subtitle">
+            Discover something special
+        </p>
+
+        <!-- All Products Button -->
+        <div style="text-align:center; margin:20px;">
+            <button onclick="filterProducts('All')">
+                All Products
+            </button>
+        </div>
+
+        <!-- Product Search Bar -->
+        <div style="text-align:center; margin:20px;">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search your favourite products..."
+                oninput="searchProducts()"
+            >
+        </div>
+
+        <!-- Products from MongoDB -->
+        <div id="product-list"></div>
+
+    </section>
+
+    <!-- Shopping Cart -->
+    <section id="cart-section">
+
+        <h2>My Shopping Cart</h2>
+
+        <div id="cart-items"></div>
+
+        <h3 id="cart-total">
+            Total: Rs. 0
+        </h3>
+
+    </section>
+
+    <!-- Checkout Section -->
+    <section id="checkout">
+
+        <h2>Complete Your Order</h2>
+
+        <form id="checkout-form">
+
+            <input
+                type="text"
+                id="customer-name"
+                placeholder="Enter Your Name"
+                required
+            >
+
+            <textarea
+                id="customer-address"
+                placeholder="Enter Demo Delivery Address"
+                required
+            ></textarea>
+
+            <button type="submit">
+                Place Order
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>FASHION MALL</h2>
+
+        <p>Style • Comfort • Confidence</p>
+
+        <p>
+            © 2026 Fashion Mall. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
