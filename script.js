@@ -11,6 +11,7 @@ let currentProducts = [];
 async function loadProducts() {
     try {
         const response = await fetch("http://127.0.0.1:5000/api/products");
+       
 
         if (!response.ok) {
             throw new Error("Products load nahi ho sake");
