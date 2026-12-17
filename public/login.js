@@ -19,7 +19,7 @@ loginForm.addEventListener("submit", async function(event) {
         message.style.color = "black";
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/admin/login",
+            "/api/admin/login"
             {
                 method: "POST",
                 headers: {

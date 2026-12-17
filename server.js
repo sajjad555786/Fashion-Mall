@@ -8,66 +8,91 @@ const session = require("express-session");
 
 const app = express();
 
-// CORS Middleware
+// MongoDB connection cache for Vercel
+let cached = global.mongoose;
+
+if (!cached) {
+    cached = global.mongoose = {
+        conn: null,
+        promise: null
+    };
+}
+
+async function connectDB(req, res, next) {
+    try {
+        if (cached.conn) {
+            return next();
+        }
+
+        if (!cached.promise) {
+            cached.promise = mongoose.connect(process.env.MONGO_URI)
+                .then((mongoose) => mongoose)
+                .catch((error) => {
+                    cached.promise = null;
+                    throw error;
+                });
+        }
+
+        cached.conn = await cached.promise;
+        next();
+
+    } catch (error) {
+        console.error("MongoDB Connection Error:", error);
+        res.status(500).json({
+            message: "Database connection failed"
+        });
+    }
+}
+
+// CORS
 app.use(cors({
-    origin: "http://127.0.0.1:5500",
+    origin: [
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
     credentials: true
 }));
 
-// JSON Middleware
 app.use(express.json());
 
-// Session Middleware
+// Session
 app.use(session({
     secret: process.env.SESSION_SECRET || "fashion-mall-local-secret",
     resave: false,
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        secure: false,
+        secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
         maxAge: 24 * 60 * 60 * 1000
     }
 }));
 
-// Request Tracking
-app.use((req, res, next) => {
-    console.log("REQUEST RECEIVED:", req.method, req.url);
-    next();
-});
+app.use(connectDB);
 
-// Home Route
+// Home
 app.get("/", (req, res) => {
     res.send("Fashion Mall Server is Running!");
 });
 
-// Direct Admin Test Route
+// Admin test
 app.get("/api/admin/test", (req, res) => {
-    console.log("DIRECT ADMIN TEST WORKING");
     res.send("ADMIN TEST WORKING FROM SERVER");
 });
 
-// Products Route
+// Routes
 app.use("/api/products", require("./routes/products"));
-
-// Orders Route
 app.use("/api/orders", require("./routes/orders"));
-
-// Admin Routes
 app.use("/api/admin", require("./routes/admin"));
 
-// Server Port
-const PORT = process.env.PORT || 5000;
+// Local development only
+if (require.main === module) {
+    const PORT = process.env.PORT || 5000;
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => {
-        console.log("MongoDB Connected Successfully");
-
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
-    })
-    .catch((error) => {
-        console.log("MongoDB Connection Error:", error);
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
     });
+}
+
+// Vercel
+module.exports = app;

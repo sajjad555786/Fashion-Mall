@@ -6,8 +6,7 @@ const logoutBtn = document.getElementById("logoutBtn");
 async function checkAdminSession() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/api/admin/check",
-            {
+            "/api/admin/check",
                 credentials: "include"
             }
         );
@@ -30,7 +29,7 @@ async function checkAdminSession() {
 async function loadOrders() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/api/orders",
+           "/api/orders",
             {
                 credentials: "include"
             }
@@ -104,7 +103,7 @@ window.deleteOrder = async function(id) {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:5000/api/orders/${id}`,
+            `/api/orders/${id}`,
             {
                 method: "DELETE",
                 credentials: "include"
@@ -136,7 +135,7 @@ if (logoutBtn) {
     logoutBtn.addEventListener("click", async function() {
         try {
             const response = await fetch(
-                "http://127.0.0.1:5000/api/admin/logout",
+                "/api/admin/logout",
                 {
                     method: "POST",
                     credentials: "include"

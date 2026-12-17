@@ -10,7 +10,7 @@ let currentProducts = [];
 // Load products from MongoDB
 async function loadProducts() {
     try {
-        const response = await fetch("http://127.0.0.1:5000/api/products");
+        const response = await fetch("/api/products");
        
 
         if (!response.ok) {
@@ -202,7 +202,7 @@ checkoutForm.addEventListener("submit", async function(event) {
     };
 
     try {
-        const response = await fetch("http://127.0.0.1:5000/api/orders", {
+        const response = await fetch("/api/orders", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
