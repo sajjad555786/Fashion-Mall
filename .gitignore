@@ -3,3 +3,5 @@ node_modules/
 orders.json
 admins.json
 createAdmin.js
+.vercel
+.env*
