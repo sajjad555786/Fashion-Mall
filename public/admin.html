@@ -1,41 +1,186 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fashion Mall Admin</title>
+    <meta name="robots" content="noindex">
+    <title>Fashion Mall | Admin Dashboard</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f10'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' font-weight='700' text-anchor='middle' fill='%23c9a24b'%3EFM%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-    <header class="admin-header">
-        <h1>Fashion Mall Admin Panel</h1>
+    <!-- Shown until the session check finishes -->
+    <div class="page-loader" id="pageLoader"><span></span></div>
 
-        <button id="logoutBtn" type="button">
-            Logout
-        </button>
+    <header class="admin-header">
+        <a href="index.html" class="logo">FASHION<span>MALL</span> <small>Admin</small></a>
+
+        <nav class="admin-nav" aria-label="Dashboard sections">
+            <a href="#overview" class="active">Overview</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#orders">Orders</a>
+            <a href="#inventory">Inventory</a>
+        </nav>
+
+        <div class="header-right">
+            <a href="index.html" class="link-btn" target="_blank" rel="noopener">View Store ↗</a>
+            <button id="logoutBtn" class="btn btn-dark" type="button">Logout</button>
+        </div>
     </header>
 
-    <h2>Customer Orders</h2>
+    <main class="admin-main">
 
-    <div class="dashboard">
-        <div class="stat-card">
-            <h3>Total Orders</h3>
-            <p id="total-orders">0</p>
+        <div class="page-title" id="overview">
+            <div>
+                <h1 id="greeting">Dashboard</h1>
+                <p id="lastUpdated">Loading data...</p>
+            </div>
+            <div class="title-actions">
+                <select id="rangeSelect" aria-label="Time range for charts and stats">
+                    <option value="7">Last 7 days</option>
+                    <option value="14" selected>Last 14 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="all">All time</option>
+                </select>
+                <button id="refreshBtn" class="btn btn-light" type="button">
+                    <span class="refresh-icon">↻</span> Refresh
+                </button>
+            </div>
         </div>
 
-        <div class="stat-card">
-            <h3>Total Sales</h3>
-            <p id="total-sales">Rs. 0</p>
+        <!-- KPI tiles -->
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-icon">💰</span>
+                <div><p>Revenue</p><h3 id="total-sales">Rs. 0</h3><small id="salesNote">excl. cancelled</small></div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">📦</span>
+                <div><p>Orders</p><h3 id="total-orders">0</h3><small id="ordersNote">&nbsp;</small></div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">🧾</span>
+                <div><p>Avg. Order Value</p><h3 id="avg-order">Rs. 0</h3><small>per order</small></div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">⏳</span>
+                <div><p>Pending</p><h3 id="pending-orders">0</h3><small>need action</small></div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">📅</span>
+                <div><p>Today</p><h3 id="today-orders">0</h3><small id="todaySales">Rs. 0</small></div>
+            </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts" id="analytics">
+            <div class="panel chart-panel wide">
+                <div class="panel-head">
+                    <div>
+                        <h2>Sales over time</h2>
+                        <p class="muted" id="salesChartNote">Daily revenue</p>
+                    </div>
+                    <button class="btn btn-light btn-sm" id="toggleTable" type="button" aria-pressed="false">Show table</button>
+                </div>
+                <div class="chart-wrap" id="salesChart"></div>
+                <div class="table-wrap hidden" id="salesTable"></div>
+            </div>
+
+            <div class="panel chart-panel">
+                <div class="panel-head"><h2>Sales by category</h2></div>
+                <div id="categoryChart" class="hbar-chart"></div>
+            </div>
+
+            <div class="panel chart-panel">
+                <div class="panel-head"><h2>Payment methods</h2></div>
+                <div id="paymentChart" class="hbar-chart"></div>
+            </div>
+
+            <div class="panel chart-panel">
+                <div class="panel-head"><h2>Orders by status</h2></div>
+                <div id="statusChart" class="hbar-chart"></div>
+            </div>
+
+            <div class="panel chart-panel">
+                <div class="panel-head"><h2>Top selling products</h2></div>
+                <ol id="topProducts" class="top-list"></ol>
+            </div>
+        </section>
+
+        <!-- Orders -->
+        <section class="orders-panel" id="orders">
+            <div class="orders-toolbar">
+                <h2>Customer Orders <span class="count-pill" id="ordersCount">0</span></h2>
+
+                <div class="toolbar-right">
+                    <input type="search" id="orderSearch" placeholder="Search name, phone, order #" aria-label="Search orders">
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="All">All statuses</option>
+                        <option>Pending</option>
+                        <option>Confirmed</option>
+                        <option>Shipped</option>
+                        <option>Delivered</option>
+                        <option>Cancelled</option>
+                    </select>
+                    <select id="paymentFilter" aria-label="Filter by payment method">
+                        <option value="All">All payments</option>
+                        <option value="COD">Cash on Delivery</option>
+                        <option value="EasyPaisa">EasyPaisa</option>
+                        <option value="JazzCash">JazzCash</option>
+                    </select>
+                    <button class="btn btn-light" id="exportBtn" type="button">⬇ Export CSV</button>
+                </div>
+            </div>
+
+            <div id="orders-container" class="orders-list"></div>
+        </section>
+
+        <!-- Inventory -->
+        <section class="panel inventory" id="inventory">
+            <div class="panel-head">
+                <div>
+                    <h2>Inventory</h2>
+                    <p class="muted" id="inventoryNote">Stock levels</p>
+                </div>
+                <select id="inventoryFilter" aria-label="Filter inventory">
+                    <option value="low">Low stock (≤ 5)</option>
+                    <option value="all">All products</option>
+                    <option value="Men">Men</option>
+                    <option value="Women">Women</option>
+                    <option value="Kids">Kids</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table" id="inventoryTable"></table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chart tooltip -->
+    <div class="chart-tip" id="chartTip" role="status" aria-live="polite"></div>
+
+    <!-- Confirm delete dialog -->
+    <div class="modal" id="confirmModal" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <span class="modal-icon">🗑️</span>
+            <h3>Delete this order?</h3>
+            <p id="confirmText">This cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn btn-light" id="cancelDelete" type="button">Cancel</button>
+                <button class="btn btn-danger" id="confirmDelete" type="button">Delete</button>
+            </div>
         </div>
     </div>
 
-    <div id="orders-container">
-        Loading Orders...
-    </div>
+    <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
+    <script src="config.js"></script>
     <script src="admin.js"></script>
-
 </body>
 </html>

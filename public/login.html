@@ -1,39 +1,62 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fashion Mall Admin Login</title>
+    <meta name="robots" content="noindex">
+    <title>Fashion Mall | Admin Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="login.css">
 </head>
 <body>
 
-    <div class="login-container">
-        <h1>Fashion Mall</h1>
-        <h2>Admin Login</h2>
+    <main class="login-page">
+        <section class="login-art" aria-hidden="true">
+            <div class="art-text">
+                <p>Admin Panel</p>
+                <h2>Manage your store<br>with style.</h2>
+            </div>
+        </section>
 
-        <form id="login-form">
-            <input
-                type="text"
-                id="username"
-                placeholder="Enter Username"
-                required
-            >
+        <section class="login-side">
+            <div class="login-container">
+                <a href="index.html" class="logo">FASHION<span>MALL</span></a>
 
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter Password"
-                required
-            >
+                <h1>Welcome back</h1>
+                <p class="subtitle">Sign in to manage orders</p>
 
-            <button type="submit">Login</button>
-        </form>
+                <form id="login-form" novalidate>
+                    <label>
+                        <span>Username</span>
+                        <input type="text" id="username" placeholder="admin" autocomplete="username" required>
+                    </label>
 
-        <p id="message"></p>
-    </div>
+                    <label>
+                        <span>Password</span>
+                        <div class="password-wrap">
+                            <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required>
+                            <button type="button" id="togglePassword" aria-label="Show password">Show</button>
+                        </div>
+                    </label>
 
+                    <button type="submit" id="loginBtn">
+                        <span class="btn-label">Login</span>
+                        <span class="spinner" aria-hidden="true"></span>
+                    </button>
+                </form>
+
+                <p id="message" role="alert"></p>
+
+                <a href="index.html" class="back">← Back to store</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
     <script src="login.js"></script>
 </body>
 </html>

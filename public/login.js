@@ -1,53 +1,85 @@
-
+const API = window.API_BASE || "";
 const loginForm = document.getElementById("login-form");
+const loginBtn = document.getElementById("loginBtn");
 const message = document.getElementById("message");
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
 
-loginForm.addEventListener("submit", async function(event) {
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = type || "";
+
+    if (type === "error") {
+        loginForm.classList.remove("shake");
+        void loginForm.offsetWidth; // restart animation
+        loginForm.classList.add("shake");
+    }
+}
+
+function setLoading(isLoading) {
+    loginBtn.disabled = isLoading;
+    loginBtn.classList.toggle("loading", isLoading);
+    loginBtn.querySelector(".btn-label").textContent = isLoading ? "Signing in..." : "Login";
+}
+
+// Already logged in? Go straight to the dashboard.
+fetch(API + "/api/admin/check", { credentials: "include", cache: "no-store" })
+    .then((response) => {
+        if (response.ok) window.location.replace("admin.html");
+    })
+    .catch(() => {});
+
+togglePassword.addEventListener("click", () => {
+    const show = passwordInput.type === "password";
+    passwordInput.type = show ? "text" : "password";
+    togglePassword.textContent = show ? "Hide" : "Show";
+    togglePassword.setAttribute("aria-label", show ? "Hide password" : "Show password");
+});
+
+loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
+    const password = passwordInput.value;
 
     if (!username || !password) {
-        message.textContent = "Please enter username and password.";
-        message.style.color = "red";
+        showMessage("Please enter username and password.", "error");
         return;
     }
 
+    setLoading(true);
+    showMessage("");
+
     try {
-        message.textContent = "Logging in...";
-        message.style.color = "black";
+        const response = await fetch(API + "/api/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ username, password })
+        });
 
-        const response = await fetch(
-            "/api/admin/login"
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                credentials: "include",
-                body: JSON.stringify({
-                    username: username,
-                    password: password
-                })
-            }
-        );
+        const result = await response.json().catch(() => null);
 
-        const result = await response.json();
+        if (!result) {
+            throw new Error("Server is not responding correctly. Is the server running?");
+        }
 
         if (!response.ok) {
             throw new Error(result.message || "Login failed");
         }
 
-        message.textContent = "Login successful!";
-        message.style.color = "green";
+        loginBtn.classList.add("success");
+        loginBtn.querySelector(".btn-label").textContent = "✓ Success";
+        loginBtn.classList.remove("loading");
+        showMessage("Login successful! Redirecting...", "ok");
 
-        window.location.href = "admin.html";
+        setTimeout(() => window.location.replace("admin.html"), 600);
 
     } catch (error) {
-        console.log("Login Error:", error);
-
-        message.textContent = error.message;
-        message.style.color = "red";
+        console.error("Login error:", error);
+        setLoading(false);
+        showMessage(error.message === "Failed to fetch"
+            ? "Cannot reach the server. Is it running?"
+            : error.message, "error");
     }
 });

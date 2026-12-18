@@ -1,185 +1,453 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Fashion Mall - premium clothing for men, women and kids. Cash on Delivery, EasyPaisa and JazzCash.">
+    <meta name="theme-color" content="#0f0f10">
     <title>Fashion Mall | Premium Fashion Store</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f10'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' font-weight='700' text-anchor='middle' fill='%23c9a24b'%3EFM%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- Header -->
-    <header>
-        <h1>FASHION MALL</h1>
+    <!-- Announcement bar -->
+    <div class="announce" id="announce">
+        <div class="announce-track">
+            <span>🚚 FREE delivery all over Pakistan</span>
+            <span>💵 Cash on Delivery • EasyPaisa • JazzCash</span>
+            <span>🔥 Winter Sale — up to 20% off selected items</span>
+            <span>↩️ Easy 7-day returns</span>
+        </div>
+    </div>
 
-        <nav>
-            <a href="#">Home</a>
-            <a href="#men">Men</a>
-            <a href="#women">Women</a>
-            <a href="#kids">Kids</a>
-            <a href="#products">Shop</a>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <a href="#top" class="logo" data-home aria-label="Fashion Mall home">FASHION<span>MALL</span></a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Main">
+            <a href="#top" data-home>Home</a>
+            <a href="#men" data-filter="Men">Men</a>
+            <a href="#women" data-filter="Women">Women</a>
+            <a href="#kids" data-filter="Kids">Kids</a>
+            <a href="#new" data-filter="New">New Arrivals</a>
+            <a href="#sale" data-filter="Sale" class="nav-sale">Sale</a>
         </nav>
 
-        <button id="cartBtn">Cart (0)</button>
+        <div class="header-actions">
+            <button class="icon-action" id="searchToggle" type="button" aria-label="Search products">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+
+            <button class="icon-action" id="wishlistBtn" type="button" aria-label="Show wishlist">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+                <span class="mini-count" id="wishCount">0</span>
+            </button>
+
+            <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7zm3 0V6a3 3 0 0 1 6 0v1"/></svg>
+                <span class="cart-label">Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </header>
 
-    <!-- Hero Banner -->
-    <section class="hero">
-        <div class="hero-content">
-            <p class="hero-label">NEW SEASON COLLECTION</p>
+    <main id="top">
 
-            <h2>
-                Style That Speaks
-                <br>
-                For You.
-            </h2>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow reveal">New Season Collection 2026</p>
+                <h1 class="reveal">Style That Speaks<br><em>For You.</em></h1>
+                <p class="hero-text reveal">
+                    Premium fashion for every moment. Curated pieces for men, women and kids,
+                    delivered to your door.
+                </p>
+                <div class="hero-buttons reveal">
+                    <a href="#products" class="btn btn-gold" data-filter="All">Shop Now</a>
+                    <a href="#sale" class="btn btn-outline" data-filter="Sale">View Sale</a>
+                </div>
+                <div class="hero-stats reveal">
+                    <div><strong id="statProducts">30+</strong><span>Products</span></div>
+                    <div><strong>3</strong><span>Collections</span></div>
+                    <div><strong>4.6★</strong><span>Avg. Rating</span></div>
+                </div>
+            </div>
+            <div class="hero-scroll" aria-hidden="true"><span></span></div>
+        </section>
 
-            <p>
-                Discover premium fashion for every moment
-                and every style.
-            </p>
+        <!-- Features strip -->
+        <section class="features">
+            <div class="feature reveal"><span>🚚</span><div><strong>Free Delivery</strong><p>All over Pakistan</p></div></div>
+            <div class="feature reveal"><span>💳</span><div><strong>Easy Payments</strong><p>COD, EasyPaisa, JazzCash</p></div></div>
+            <div class="feature reveal"><span>↩️</span><div><strong>Easy Returns</strong><p>7-day return policy</p></div></div>
+            <div class="feature reveal"><span>⭐</span><div><strong>Premium Quality</strong><p>Hand-picked fabrics</p></div></div>
+        </section>
 
-            <a href="#products" class="shop-btn">
-                SHOP NOW
-            </a>
-        </div>
-    </section>
+        <!-- Collections -->
+        <section class="collections" id="collections">
+            <div class="section-head reveal">
+                <p class="eyebrow">Explore</p>
+                <h2>Shop by Collection</h2>
+                <p class="section-subtitle">Find your perfect style</p>
+            </div>
 
-    <!-- Categories -->
-    <section class="categories">
+            <div class="category-list">
+                <a href="#men" class="category-card men-card reveal" data-filter="Men">
+                    <span class="cat-num">01</span>
+                    <div>
+                        <h3>Men's Collection</h3>
+                        <p><span data-count="Men">Suits, jackets & more</span> <b>→</b></p>
+                    </div>
+                </a>
 
-        <h2>Explore Our Collections</h2>
+                <a href="#women" class="category-card women-card reveal" data-filter="Women">
+                    <span class="cat-num">02</span>
+                    <div>
+                        <h3>Women's Collection</h3>
+                        <p><span data-count="Women">Dresses, suits & more</span> <b>→</b></p>
+                    </div>
+                </a>
 
-        <p class="section-subtitle">
-            Find your perfect style
-        </p>
+                <a href="#kids" class="category-card kids-card reveal" data-filter="Kids">
+                    <span class="cat-num">03</span>
+                    <div>
+                        <h3>Kids Collection</h3>
+                        <p><span data-count="Kids">Playwear, party wear & more</span> <b>→</b></p>
+                    </div>
+                </a>
+            </div>
+        </section>
 
-        <div class="category-list">
+        <!-- Sale banner -->
+        <section class="promo reveal">
+            <div class="promo-text">
+                <p class="eyebrow">Limited Time</p>
+                <h2>Winter Sale is Live</h2>
+                <p>Save up to 20% on jackets, suits and party wear. While stocks last.</p>
+                <a href="#sale" class="btn btn-gold" data-filter="Sale">Shop the Sale</a>
+            </div>
+            <div class="promo-badge" aria-hidden="true"><strong>20%</strong><span>OFF</span></div>
+        </section>
 
-            <a href="#products"
-               id="men"
-               class="category-card men-card"
-               data-category="Men">
+        <!-- Products -->
+        <section class="products" id="products">
+            <div class="section-head reveal">
+                <p class="eyebrow" id="listEyebrow">Shop</p>
+                <h2 id="listTitle">Our Latest Collection</h2>
+                <p class="section-subtitle" id="listSubtitle">A mix of our best pieces for everyone</p>
+            </div>
 
-                <span>01</span>
-                <h3>MEN'S COLLECTION</h3>
-                <p>Explore Men's Fashion →</p>
-            </a>
+            <div class="toolbar">
+                <div class="filter-chips" id="filterChips">
+                    <button class="chip active" data-filter="All" type="button">All</button>
+                    <button class="chip" data-filter="Men" type="button">Men</button>
+                    <button class="chip" data-filter="Women" type="button">Women</button>
+                    <button class="chip" data-filter="Kids" type="button">Kids</button>
+                    <button class="chip" data-filter="New" type="button">New</button>
+                    <button class="chip chip-sale" data-filter="Sale" type="button">Sale</button>
+                    <button class="chip" data-filter="Wishlist" type="button">♥ Wishlist</button>
+                </div>
 
-            <a href="#products"
-               id="women"
-               class="category-card women-card"
-               data-category="Women">
+                <div class="toolbar-right">
+                    <label class="search-box">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <input type="search" id="searchInput" placeholder="Search products..." autocomplete="off" aria-label="Search products">
+                    </label>
 
-                <span>02</span>
-                <h3>WOMEN'S COLLECTION</h3>
-                <p>Explore Women's Fashion →</p>
-            </a>
+                    <select id="sortSelect" class="sort-select" aria-label="Sort products">
+                        <option value="default">Sort: Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
 
-            <a href="#products"
-               id="kids"
-               class="category-card kids-card"
-               data-category="Kids">
+            <p class="result-count" id="resultCount"></p>
 
-                <span>03</span>
-                <h3>KIDS COLLECTION</h3>
-                <p>Explore Kids' Fashion →</p>
-            </a>
+            <div id="product-list" class="product-grid" aria-live="polite"></div>
+        </section>
 
-        </div>
-    </section>
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="section-head reveal">
+                <p class="eyebrow">Reviews</p>
+                <h2>What Our Customers Say</h2>
+            </div>
+            <div class="testimonial-grid">
+                <blockquote class="testimonial reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"The kurta quality is amazing and delivery was super fast. Paid with JazzCash in seconds!"</p>
+                    <cite>— Ahmed R., Lahore</cite>
+                </blockquote>
+                <blockquote class="testimonial reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"Ordered the lawn suit and the maxi dress. Both fit perfectly. Will definitely shop again."</p>
+                    <cite>— Ayesha K., Karachi</cite>
+                </blockquote>
+                <blockquote class="testimonial reveal">
+                    <div class="stars">★★★★☆</div>
+                    <p>"Great kids collection. The winter jacket is warm and my son loves the colour."</p>
+                    <cite>— Sana M., Islamabad</cite>
+                </blockquote>
+            </div>
+        </section>
 
-    <!-- Products Section -->
-    <section id="products">
-
-        <h2>Our Latest Collection</h2>
-
-        <p class="section-subtitle">
-            Discover something special
-        </p>
-
-        <!-- All Products Button -->
-        <div style="text-align:center; margin:20px;">
-            <button onclick="filterProducts('All')">
-                All Products
-            </button>
-        </div>
-
-        <!-- Product Search Bar -->
-        <div style="text-align:center; margin:20px;">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search your favourite products..."
-                oninput="searchProducts()"
-            >
-        </div>
-
-        <!-- Products from MongoDB -->
-        <div id="product-list"></div>
-
-    </section>
-
-    <!-- Shopping Cart -->
-    <section id="cart-section">
-
-        <h2>My Shopping Cart</h2>
-
-        <div id="cart-items"></div>
-
-        <h3 id="cart-total">
-            Total: Rs. 0
-        </h3>
-
-    </section>
-
-    <!-- Checkout Section -->
-    <section id="checkout">
-
-        <h2>Complete Your Order</h2>
-
-        <form id="checkout-form">
-
-            <input
-                type="text"
-                id="customer-name"
-                placeholder="Enter Your Name"
-                required
-            >
-
-            <textarea
-                id="customer-address"
-                placeholder="Enter Demo Delivery Address"
-                required
-            ></textarea>
-
-            <button type="submit">
-                Place Order
-            </button>
-
-        </form>
-
-    </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="site-footer">
+        <div class="newsletter">
+            <div>
+                <h3>Join the Fashion Mall Club</h3>
+                <p>Get new arrivals and exclusive offers in your inbox.</p>
+            </div>
+            <form class="newsletter-form" id="newsletterForm" novalidate>
+                <input type="email" id="newsletterEmail" placeholder="Your email address" aria-label="Email address" required>
+                <button class="btn btn-gold" type="submit">Subscribe</button>
+            </form>
+        </div>
 
-        <h2>FASHION MALL</h2>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a href="#top" class="logo">FASHION<span>MALL</span></a>
+                <p>Style • Comfort • Confidence. Premium clothing for the whole family, delivered across Pakistan.</p>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 3c.4 2.3 1.8 3.8 4 4v3.2c-1.5 0-2.9-.5-4-1.2V15a6 6 0 1 1-6-6v3.3A2.7 2.7 0 1 0 12.7 15V3H16z"/></svg></a>
+                    <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3L10 15z"/></svg></a>
+                </div>
+            </div>
 
-        <p>Style • Comfort • Confidence</p>
+            <div>
+                <h4>Shop</h4>
+                <a href="#men" data-filter="Men">Men</a>
+                <a href="#women" data-filter="Women">Women</a>
+                <a href="#kids" data-filter="Kids">Kids</a>
+                <a href="#new" data-filter="New">New Arrivals</a>
+                <a href="#sale" data-filter="Sale">Sale</a>
+            </div>
 
-        <p>
-            © 2026 Fashion Mall. All Rights Reserved.
-        </p>
+            <div>
+                <h4>Customer Care</h4>
+                <a href="#" data-info="shipping">Shipping & Delivery</a>
+                <a href="#" data-info="returns">Returns & Exchange</a>
+                <a href="#" data-info="payment">Payment Methods</a>
+                <a href="#" data-info="sizes">Size Guide</a>
+                <a href="login.html">Admin Login</a>
+            </div>
 
+            <div>
+                <h4>Contact</h4>
+                <p>📍 Main Boulevard, Gulberg III, Lahore</p>
+                <p>📞 <a href="tel:+924200000000">042-000-0000</a></p>
+                <p>✉️ <a href="mailto:support@fashionmall.pk">support@fashionmall.pk</a></p>
+                <p>🕘 Mon–Sat, 10am – 8pm</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year">2026</span> Fashion Mall. All rights reserved. University project — demo store.</p>
+            <div class="pay-badges" aria-label="Accepted payment methods">
+                <span class="pay-badge cod">Cash on Delivery</span>
+                <span class="pay-badge easypaisa">EasyPaisa</span>
+                <span class="pay-badge jazzcash">JazzCash</span>
+            </div>
+        </div>
     </footer>
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
+    <!-- Back to top -->
+    <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
 
+    <!-- Overlay (cart + mobile menu) -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Cart drawer -->
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+        <div class="drawer-head">
+            <h3 id="drawerTitle">Your Cart</h3>
+            <button class="icon-btn" id="closeCart" type="button" aria-label="Close cart">✕</button>
+        </div>
+
+        <!-- Step 1: cart items -->
+        <div class="drawer-step" id="stepCart">
+            <div class="cart-items" id="cart-items"></div>
+
+            <div class="drawer-foot">
+                <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">Rs. 0</span></div>
+                <div class="summary-row savings hidden" id="savingsRow"><span>You save</span><span id="cartSavings">Rs. 0</span></div>
+                <div class="summary-row"><span>Delivery</span><span class="free">FREE</span></div>
+                <div class="summary-row total"><span>Total</span><span id="cart-total">Rs. 0</span></div>
+                <button class="btn btn-gold btn-block" id="checkoutBtn" type="button">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <!-- Step 2: checkout form -->
+        <div class="drawer-step hidden" id="stepCheckout">
+            <form id="checkout-form" class="checkout-form" novalidate>
+                <div class="checkout-scroll">
+                    <button class="back-link" id="backToCart" type="button">← Back to cart</button>
+
+                    <p class="form-title">Delivery details</p>
+
+                    <label>
+                        <span>Full Name</span>
+                        <input type="text" id="customer-name" placeholder="e.g. Ali Khan" maxlength="80" autocomplete="name" required>
+                    </label>
+
+                    <label>
+                        <span>Mobile Number</span>
+                        <input type="tel" id="customer-phone" placeholder="03XX XXXXXXX" maxlength="15" autocomplete="tel" required>
+                    </label>
+
+                    <label>
+                        <span>Delivery Address</span>
+                        <textarea id="customer-address" rows="3" placeholder="House #, street, area, city" maxlength="300" autocomplete="street-address" required></textarea>
+                    </label>
+
+                    <p class="form-title">Payment method</p>
+
+                    <div class="pay-options" role="radiogroup" aria-label="Payment method">
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="COD" checked>
+                            <span class="pay-card">
+                                <span class="pay-logo cod">💵</span>
+                                <span><strong>Cash on Delivery</strong><small>Pay when you receive</small></span>
+                            </span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="EasyPaisa">
+                            <span class="pay-card">
+                                <span class="pay-logo easypaisa">e</span>
+                                <span><strong>EasyPaisa</strong><small>Mobile wallet</small></span>
+                            </span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="JazzCash">
+                            <span class="pay-card">
+                                <span class="pay-logo jazzcash">J</span>
+                                <span><strong>JazzCash</strong><small>Mobile wallet</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="wallet-box hidden" id="walletBox">
+                        <label>
+                            <span id="walletLabel">EasyPaisa Account Number</span>
+                            <input type="tel" id="wallet-number" placeholder="03XX XXXXXXX" maxlength="15">
+                        </label>
+                        <p class="demo-note">🔒 Demo payment — no real money is charged. Never share your PIN with anyone.</p>
+                    </div>
+                </div>
+
+                <div class="drawer-foot">
+                    <div class="summary-row total"><span>Total</span><span id="checkoutTotal">Rs. 0</span></div>
+                    <button class="btn btn-gold btn-block" id="placeOrderBtn" type="submit">
+                        <span class="btn-label">Place Order</span>
+                        <span class="spinner" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Wallet payment processing animation -->
+            <div class="paying hidden" id="payingBox" aria-live="polite">
+                <div class="paying-logo" id="payingLogo">e</div>
+                <p id="payingText">Connecting to EasyPaisa...</p>
+                <div class="paying-bar"><span></span></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Quick view modal -->
+    <div class="modal" id="quickView" aria-hidden="true" role="dialog" aria-labelledby="qvName">
+        <div class="modal-card qv-card">
+            <button class="icon-btn qv-close" id="qvClose" type="button" aria-label="Close">✕</button>
+            <div class="qv-image"><img id="qvImage" src="" alt=""></div>
+            <div class="qv-info">
+                <span class="product-cat" id="qvCategory"></span>
+                <h3 id="qvName"></h3>
+                <div class="qv-rating" id="qvRating"></div>
+                <div class="qv-price" id="qvPrice"></div>
+                <p class="qv-desc" id="qvDesc"></p>
+
+                <div class="qv-sizes-wrap" id="qvSizesWrap">
+                    <p class="qv-label">Size <span id="qvSizeHint">— please choose</span></p>
+                    <div class="qv-sizes" id="qvSizes"></div>
+                </div>
+
+                <div class="qv-actions">
+                    <div class="qty qty-lg">
+                        <button type="button" id="qvMinus" aria-label="Decrease quantity">−</button>
+                        <span id="qvQty">1</span>
+                        <button type="button" id="qvPlus" aria-label="Increase quantity">+</button>
+                    </div>
+                    <button class="btn btn-gold" id="qvAdd" type="button">Add to Cart</button>
+                    <button class="icon-btn wish-toggle" id="qvWish" type="button" aria-label="Add to wishlist">♡</button>
+                </div>
+
+                <p class="qv-stock" id="qvStock"></p>
+                <ul class="qv-perks">
+                    <li>🚚 Free delivery in 3–5 working days</li>
+                    <li>↩️ 7-day easy returns</li>
+                    <li>💳 COD, EasyPaisa & JazzCash accepted</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order success modal -->
+    <div class="modal" id="successModal" aria-hidden="true" role="dialog" aria-labelledby="successTitle">
+        <div class="modal-card success-card">
+            <canvas id="confetti" aria-hidden="true"></canvas>
+            <svg class="checkmark" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none"/>
+                <path class="checkmark-check" fill="none" d="M14 27l8 8 16-16"/>
+            </svg>
+            <h3 id="successTitle">Order Placed!</h3>
+            <p class="order-no">Order <strong id="orderNumber">#</strong></p>
+            <p>Thank you, <strong id="orderName"></strong>. We will deliver your order soon.</p>
+
+            <div class="payment-result" id="paymentResult"></div>
+
+            <div class="order-track">
+                <div class="track-step done"><span></span>Placed</div>
+                <div class="track-step"><span></span>Confirmed</div>
+                <div class="track-step"><span></span>Shipped</div>
+                <div class="track-step"><span></span>Delivered</div>
+            </div>
+
+            <div class="order-summary" id="orderSummary"></div>
+
+            <button class="btn btn-gold btn-block" id="continueBtn" type="button">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Info modal (shipping, returns, ...) -->
+    <div class="modal" id="infoModal" aria-hidden="true" role="dialog" aria-labelledby="infoTitle">
+        <div class="modal-card info-card">
+            <button class="icon-btn qv-close" id="infoClose" type="button" aria-label="Close">✕</button>
+            <h3 id="infoTitle"></h3>
+            <div id="infoBody"></div>
+        </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -1,98 +1,116 @@
-
 require("dotenv").config();
 
+const path = require("path");
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const session = require("express-session");
 
 const app = express();
 
-// MongoDB connection cache for Vercel
+// Vercel (and most hosts) sit behind a proxy: trust it so secure cookies work.
+app.set("trust proxy", 1);
+app.disable("x-powered-by");
+
+// ---------------------------------------------------------------------------
+// MongoDB connection (cached so serverless functions reuse it)
+// ---------------------------------------------------------------------------
 let cached = global.mongoose;
 
 if (!cached) {
-    cached = global.mongoose = {
-        conn: null,
-        promise: null
-    };
+    cached = global.mongoose = { conn: null, promise: null };
 }
 
-async function connectDB(req, res, next) {
+async function connectDB() {
+    if (cached.conn && mongoose.connection.readyState === 1) {
+        return cached.conn;
+    }
+
+    if (!process.env.MONGO_URI) {
+        throw new Error("MONGO_URI environment variable is missing");
+    }
+
+    if (!cached.promise) {
+        cached.promise = mongoose
+            .connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 10000 })
+            .catch((error) => {
+                cached.promise = null;
+                throw error;
+            });
+    }
+
+    cached.conn = await cached.promise;
+    return cached.conn;
+}
+
+async function requireDB(req, res, next) {
     try {
-        if (cached.conn) {
-            return next();
-        }
-
-        if (!cached.promise) {
-            cached.promise = mongoose.connect(process.env.MONGO_URI)
-                .then((mongoose) => mongoose)
-                .catch((error) => {
-                    cached.promise = null;
-                    throw error;
-                });
-        }
-
-        cached.conn = await cached.promise;
-        next();
-
+        await connectDB();
+        return next();
     } catch (error) {
-        console.error("MongoDB Connection Error:", error);
-        res.status(500).json({
-            message: "Database connection failed"
+        cached.conn = null;
+        cached.promise = null;
+        console.error("MongoDB connection error:", error.message);
+
+        return res.status(503).json({
+            success: false,
+            message: "Database is not available right now. Please try again."
         });
     }
 }
 
-// CORS
+// ---------------------------------------------------------------------------
+// Middleware
+// ---------------------------------------------------------------------------
 app.use(cors({
     origin: [
         "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "http://localhost:5500",
+        "http://localhost:5000",
+        "https://fashion-mall-sajo7.vercel.app"
     ],
     credentials: true
 }));
 
-app.use(express.json());
+app.use(express.json({ limit: "100kb" }));
 
-// Session
-app.use(session({
-    secret: process.env.SESSION_SECRET || "fashion-mall-local-secret",
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        maxAge: 24 * 60 * 60 * 1000
+// Static frontend (used locally; on Vercel the public folder is served directly)
+app.use(express.static(path.join(__dirname, "public")));
+
+// ---------------------------------------------------------------------------
+// API routes
+// ---------------------------------------------------------------------------
+app.get("/api/health", (req, res) => {
+    res.json({ success: true, message: "Fashion Mall server is running" });
+});
+
+app.use("/api/products", requireDB, require("./routes/products"));
+app.use("/api/orders", requireDB, require("./routes/orders"));
+app.use("/api/admin", requireDB, require("./routes/admin"));
+
+// Unknown API route
+app.use("/api", (req, res) => {
+    res.status(404).json({ success: false, message: "API route not found" });
+});
+
+// Malformed JSON and other unexpected errors
+app.use((error, req, res, next) => {
+    if (error.type === "entity.parse.failed") {
+        return res.status(400).json({ success: false, message: "Invalid JSON body" });
     }
-}));
 
-app.use(connectDB);
-
-// Home
-app.get("/", (req, res) => {
-    res.send("Fashion Mall Server is Running!");
+    console.error("Unexpected error:", error);
+    return res.status(500).json({ success: false, message: "Something went wrong" });
 });
 
-// Admin test
-app.get("/api/admin/test", (req, res) => {
-    res.send("ADMIN TEST WORKING FROM SERVER");
-});
-
-// Routes
-app.use("/api/products", require("./routes/products"));
-app.use("/api/orders", require("./routes/orders"));
-app.use("/api/admin", require("./routes/admin"));
-
-// Local development only
+// ---------------------------------------------------------------------------
+// Start (local development only; Vercel imports the app)
+// ---------------------------------------------------------------------------
 if (require.main === module) {
     const PORT = process.env.PORT || 5000;
 
     app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
+        console.log(`Fashion Mall running at http://localhost:${PORT}`);
     });
 }
 
-// Vercel
 module.exports = app;
