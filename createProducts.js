@@ -147,7 +147,7 @@ async function seedProducts() {
             throw new Error("MONGO_URI is missing in .env");
         }
 
-        await mongoose.connect(process.env.MONGO_URI);
+        await mongoose.connect(process.env.MONGO_URI, { dbName: process.env.MONGO_DB_NAME || "fashionmall" });
 
         let created = 0;
         let updated = 0;

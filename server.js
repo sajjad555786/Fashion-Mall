@@ -31,7 +31,12 @@ async function connectDB() {
 
     if (!cached.promise) {
         cached.promise = mongoose
-            .connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 10000 })
+            .connect(process.env.MONGO_URI, {
+                // Always use the store's database, even if the connection
+                // string has no database name (MongoDB would then use "test").
+                dbName: process.env.MONGO_DB_NAME || "fashionmall",
+                serverSelectionTimeoutMS: 10000
+            })
             .catch((error) => {
                 cached.promise = null;
                 throw error;
